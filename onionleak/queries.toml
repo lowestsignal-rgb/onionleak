@@ -1,0 +1,63 @@
+# Search catalog. Add a [query.<name>] table to add a search; no code changes needed.
+# Tags let you run groups:  onionleak search --tag leak
+# Note: most Shodan filters (http.html, http.title, ...) need a paid plan and use query credits.
+
+[query.onion_in_html]
+query = 'http.html:".onion"'
+description = "Clearnet pages whose HTML mentions an .onion address"
+tags = ["leak"]
+
+[query.onion_location_header]
+query = '"Onion-Location"'
+description = "Sites advertising an onion mirror via the Onion-Location header (links the clearnet IP to the onion)"
+tags = ["leak"]
+
+[query.server_status_onion]
+query = 'http.title:"Apache Status" ".onion"'
+description = "Exposed Apache mod_status pages listing onion vhosts (classic deanonymization leak)"
+tags = ["leak", "software"]
+
+[query.server_status_localhost]
+query = 'http.title:"Apache Status" "127.0.0.1"'
+description = "Exposed mod_status showing local/proxied requests; review for onion vhosts"
+tags = ["software"]
+
+[query.tor_hidden_service_dir]
+query = 'http.html:"hidden_service" http.title:"Index of"'
+description = "Open directory listings that may expose a hidden_service dir (hostname/keys)"
+tags = ["leak", "software"]
+
+[query.torrc_listing]
+query = 'http.title:"Index of" "torrc"'
+description = "Open directory listings containing a torrc file"
+tags = ["leak", "software"]
+
+[query.onion_tls_cert]
+query = 'ssl.cert.subject.cn:".onion"'
+description = "TLS certificates issued for an .onion name served on a clearnet IP"
+tags = ["leak"]
+
+[query.tor_socks_exposed]
+query = 'port:9050 product:"Tor"'
+description = "Tor SOCKS ports exposed to the internet"
+tags = ["software"]
+
+[query.tor_control_exposed]
+query = 'port:9051 "514 Authentication required"'
+description = "Tor control ports exposed to the internet"
+tags = ["software"]
+
+[query.i2p_console]
+query = 'http.title:"I2P Router Console"'
+description = "Exposed I2P router consoles (often run alongside onion services)"
+tags = ["software"]
+
+[query.monero_rpc]
+query = 'port:18081 "monero"'
+description = "Exposed Monero daemon RPC (common on market infrastructure)"
+tags = ["software"]
+
+[query.electrum_server]
+query = 'port:50002 "electrum"'
+description = "Electrum servers (often paired with onion endpoints)"
+tags = ["software"]
